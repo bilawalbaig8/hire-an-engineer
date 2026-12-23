@@ -83,7 +83,7 @@ Badla: Orders ab delivery date ke hisaab se dikhte hain
 ## 6. Hotfixes and rollback
 
 - **Rollback first, fix second:** if a release breaks something important, go back to the previous version (redeploy previous tag / hosting's "promote previous deployment"), then fix calmly. Practice rollback once before the first real launch.
-- A live rollback changes a live system (SKILL.md rule 2). In the release checklist, ask the person to pre-approve rollback for this release (what goes back, what is lost, whether it can be undone) and record the answer in `PROJECT_STATE.md`. If they haven't, ask a one-line approval at the moment, before rolling back.
+- A live rollback changes a live system (SKILL.md rule 2). In the release checklist, ask the person, in its own message, to pre-approve rollback for this release (what goes back, what is lost, whether it can be undone) and record the answer in `PROJECT_STATE.md`. If they haven't, ask a one-line approval at the moment, before rolling back.
 - **Hotfix:** branch from the live tag, fix with a test (root-cause rule), bump PATCH, run full checks, release.
 - Database rollbacks need care. No live migration without a tested restore or down migration. A down migration restores schema, not data: destructive migrations (drop, rename, narrowing a type, data rewrite) need a fresh backup **and** a tested restore (`database.md` §5). Redeploying an older version after a migration needs a schema-compatibility check and approval.
 - Before release backup: check the plan actually offers backups; if not, export manually.
