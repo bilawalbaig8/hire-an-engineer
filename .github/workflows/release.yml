@@ -1,7 +1,8 @@
 name: Release skill
 # Push a tag like: hire-an-engineer-v0.5.0   (<skill>-v<version>)
 # The tag's commit must be on main, skills/<skill>/SKILL.md must exist, and
-# CHANGELOG.md must have a "### [<version>]" heading for the tag's version.
+# CHANGELOG.md must have a "### [<version>]" heading for the tag's version, and
+# the last line of SKILL.md must name the same version.
 on:
   push:
     tags: ["*-v*"]
@@ -13,10 +14,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - run: pip install pyyaml==6.0.3
@@ -42,9 +43,13 @@ jobs:
           if ! grep -qF "### [$VERSION]" CHANGELOG.md; then
             echo "::error::CHANGELOG.md has no '### [$VERSION]' heading."; exit 1
           fi
+          if ! tail -n 1 "skills/$SKILL/SKILL.md" | grep -qE "Version ${VERSION//./\\.}\$"; then
+            echo "::error::The last line of skills/$SKILL/SKILL.md does not say 'Version $VERSION'."; exit 1
+          fi
           echo "SKILL=$SKILL" >> "$GITHUB_ENV"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
       - run: python scripts/validate_skills.py
+      - run: python scripts/validate_repo.py
       - name: Package
         run: python scripts/package_skill.py "skills/$SKILL" dist
       - name: Write release notes

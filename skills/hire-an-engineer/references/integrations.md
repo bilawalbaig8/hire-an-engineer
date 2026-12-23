@@ -2,7 +2,7 @@
 
 The person won't know that their idea needs outside services, what an API or API key is, or how to get one. You discover the need, choose the service, get it set up safely, integrate it robustly, and keep it working. They only hear it in their terms: "WhatsApp pe message bhejne ke liye ek service ka account chahiye hoga."
 
-Contents: Discover · Research and choose · Explain · Accounts and keys · Integration design · Testing · Register · Keeping healthy · Payments · Messaging (SMS/WhatsApp) · Real customer data in AI tools
+Contents: Discover · Research and choose · Explain · Accounts and keys · Integration design · Testing · Register · Keeping healthy · Payments · Messaging (SMS/WhatsApp/email) · Real customer data in AI tools
 
 ---
 
@@ -120,10 +120,11 @@ A table in the Tools & Setup Guide (and technical section), kept current:
 - A "paid" event that arrives after the booked resource was released re-claims it if it is still free; otherwise flag the owner and refund.
 - Sends and charges run once: mark the stored record "sent" (claimed) before sending, so two schedulers or a restart cannot send twice. A provider reply missing its id counts as a failure.
 
-## 10. Messaging (SMS / WhatsApp)
+## 10. Messaging (SMS / WhatsApp / email)
 
 - **Consent** before the first message; every message has an **opt-out** that is honoured at once.
 - WhatsApp and many SMS routes need **template approval** and sender verification: board it as a person-owned task with a date (§3).
+- **Email to customers** goes through an email provider from the person's own domain, with SPF, DKIM and DMARC records set; without them it lands in spam or is refused (Gmail requires SPF or DKIM from every sender, all three from bulk senders). The DNS change is a rule-2 approval. Before launch, send a test to a Gmail and an Outlook inbox.
 - **Abuse protection** for any public form or endpoint that triggers an SMS, OTP, email or AI call (bots run up the bill; SMS toll fraud is common): rate limits per IP and per phone number/email, a bot check (CAPTCHA or similar), the provider's country allow-list limited to the countries you serve, and a daily send cap with an alert to the person when it is near.
 
 ## 11. Real customer data sent to an AI tool

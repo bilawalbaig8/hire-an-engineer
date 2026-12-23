@@ -76,7 +76,7 @@ Check and update at every release. Before any change that adds cost (new service
 
 ## 5. Visibility — record-only vs managed
 
-**Ask once** (Phase 3, when estimating costs), in one line: "Kharche ka hisaab aap khud dekhna chahenge, ya main record mein rakhun aur sirf zaroori baat pe bataun?"
+**Ask once** (in discovery, inside its question cap), in one line: "Kharche ka hisaab aap khud dekhna chahenge, ya main record mein rakhun aur sirf zaroori baat pe bataun?"
 
 | Mode | Default? | What the person sees |
 |---|---|---|

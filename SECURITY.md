@@ -12,8 +12,9 @@ Skills are instructions for AI agents, so a security problem here usually means 
 
 ## What is in scope
 
-- The skill's instructions (`skills/hire-an-engineer/`) causing an agent to take unsafe actions or expose secrets.
+- The skill's instructions (`skills/hire-an-engineer/`) or its role sub-agents (`agents/`) causing an agent to take unsafe actions or expose secrets.
 - The GitHub workflows in `.github/workflows/` (for example release or issue-triage behaviour that could be abused).
+- The agent crew view (`plugins/agent-crew/`).
 - The packaging and validation scripts in `scripts/`.
 
 Not in scope: problems in the AI tools themselves (Claude, Cursor, Codex, …), or in projects you built using the skill. Report those to the tool's vendor.

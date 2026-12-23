@@ -4,6 +4,17 @@ All notable changes per skill. Versions follow semantic versioning; tags are `<s
 
 ## hire-an-engineer
 
+### [0.6.1] - 2026-12-23
+Fixes from a second full audit.
+
+- **Project memory in Claude Code:** `CLAUDE.md` now holds `@AGENTS.md`, which loads the file. The old line, "Read AGENTS.md" in words, stopped Claude Code from loading `AGENTS.md` by itself.
+- **Role sub-agents:** the frontmatter is now valid YAML (Claude Code tolerated it, strict parsers did not). Lanes report blockers in their reply and only the lead writes `QUESTIONS.md`, so read-only and parallel lanes follow the same rule. The designer gets the real path to the visual guides; the writer no longer claims to run checks.
+- **Facts brought up to date:** Supabase publishable and secret keys, OWASP Top 10 2025 (supply chain, errors that fail closed), Google Play's closed-test rule, Android developer verification for apps shared outside Play, Data Studio's name.
+- **New for launches:** customer email that reaches the inbox (SPF, DKIM, DMARC) and owning the web address.
+- The cost-visibility question is asked in discovery everywhere; one file still said Phase 3.
+- **Install guide:** current claude.ai upload steps, how to update and remove the Claude Code plugin, and one clear choice between plugin and files. Gemini CLI is no longer listed, since Google moved personal accounts to Antigravity.
+- **Checks:** new `scripts/validate_repo.py` tests the sub-agents, manifests, version numbers, model routing and links on every push and release; section links such as "§6–7" are checked in full; a release tag must match the version in SKILL.md. checkout 7.0.1 and setup-python 7.1.0.
+
 ### [0.6.0] - 2026-11-22
 - **Role sub-agents ship with the plugin** (`agents/`): architect, engineer, ui-ux-designer, code-reviewer, qa, security-reviewer, test-runner and technical-writer, each with its own model and effort (Opus · high for planning, review, QA and security; Sonnet · medium for building, screens and docs; Haiku · low for mechanical work).
 - `delivery-loop.md` §5 gains a **Claude Code routing** table: which sub-agent, model and effort runs each lane, `model` and `effort` set on every Agent call, a usage-limit step-down, and Fable only after the person's yes. Installs from files use `general-purpose` with the same settings.

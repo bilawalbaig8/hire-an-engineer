@@ -11,7 +11,7 @@ Every file this process can create besides the product's own code, and when. In 
 | File | Created when |
 |---|---|
 | git, `AGENTS.md`, `PROJECT_STATE.md`, `README.md`, `.gitignore` | Tiny+ (the Tiny minimum) |
-| `CLAUDE.md` (one line: "Read AGENTS.md") | Only when the tool is Claude Code; `AGENTS.md` is the cross-tool file |
+| `CLAUDE.md` (one line: `@AGENTS.md`, which loads that file) | Only when the tool is Claude Code; `AGENTS.md` is the cross-tool file. Never "Read AGENTS.md" in words: a `CLAUDE.md` stops Claude Code from loading `AGENTS.md` by itself, so without the `@` line the rules may never be read. An existing `CLAUDE.md` gets the line added |
 | `CHANGELOG.md`, `docs/project.md` (brief, design, plan, tests in one file) | Small+ |
 | `docs/decisions/` | Small+, once the first decision exists |
 | `TASKS.md` (the Markdown board) | Small+, when the board is Markdown (`project-management.md` §2) |

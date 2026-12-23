@@ -79,7 +79,7 @@ Full tree for Medium/Large (adapt names to the stack; grow into it, no empty fol
 ```
 project/
 ├── AGENTS.md            ← rules for ANY AI agent (tool-agnostic)
-├── CLAUDE.md            ← one line: "Read AGENTS.md" (Claude Code only)
+├── CLAUDE.md            ← one line: `@AGENTS.md` (Claude Code only)
 ├── PROJECT_STATE.md     ← where we are now; read first, update last
 ├── TASKS.md             ← the board, if Markdown (`project-management.md` §2)
 ├── README.md  CHANGELOG.md  .gitignore  .env.example

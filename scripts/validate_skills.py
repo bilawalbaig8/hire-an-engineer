@@ -79,13 +79,15 @@ for skill_dir in sorted((ROOT / "skills").iterdir()):
             errors.append(f"{name}: references/{ref.name} is not mentioned in SKILL.md (unrouted)")
     # every `file.md` §N link must point to a heading "## N." / "## N " / "### N" in that file
     for src in [skill_md] + ref_files:
-        for target, num in re.findall(r"`?([a-z0-9-]+\.md)`? ?§ ?(\d+)", read_text(src)):
+        # (also each number in "§6–7", "§2–§3" and "§9, §10")
+        for target, nums in re.findall(r"`?([a-z0-9-]+\.md)`? ?(§ ?\d+(?:(?:[–-]§?|, ?§ ?)\d+)*)", read_text(src)):
             target_path = refs_dir / target
             if not target_path.exists():
                 continue  # a missing file is reported by the check above
-            heading = re.compile(rf"^#{{2,3}} {num}(\.| |$)", re.M)
-            if not heading.search(read_text(target_path)):
-                errors.append(f"{name}: {src.name} links `{target}` §{num} but that file has no '## {num}.' heading")
+            for num in re.findall(r"\d+", nums):
+                heading = re.compile(rf"^#{{2,3}} {num}(\.| |$)", re.M)
+                if not heading.search(read_text(target_path)):
+                    errors.append(f"{name}: {src.name} links `{target}` §{num} but that file has no '## {num}.' heading")
     # path mentions like `references/x.md` and markdown links ](references/x.md) must resolve
     for src in [skill_md] + ref_files:
         src_text = read_text(src)

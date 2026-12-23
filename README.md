@@ -186,7 +186,7 @@ It does what a senior engineer would do inside your AI tool. For payments at sca
 <details>
 <summary><b>Which AI tools does it work with?</b></summary>
 <br>
-Claude Code and claude.ai are tested by the author. Cursor, Codex, Antigravity, Gemini CLI and other tools that read <code>AGENTS.md</code> are best effort. Chat-only apps are good for planning, design and documents; coding tools do the full build.
+Claude Code and claude.ai are tested by the author. Cursor, Codex, Antigravity and other tools that read <code>AGENTS.md</code> are best effort. Chat-only apps are good for planning, design and documents; coding tools do the full build.
 </details>
 
 <details>
@@ -204,7 +204,7 @@ It saves project state, decisions and next steps in files such as <code>PROJECT_
 <details>
 <summary><b>How do I remove it?</b></summary>
 <br>
-Delete the <code>hire-an-engineer</code> folder, or turn it off in claude.ai's Skills settings. Notes it made inside your projects (like <code>PROJECT_STATE.md</code>) stay until you delete them. See <a href="docs/INSTALL.md#uninstall-or-turn-it-off">Uninstall</a>.
+Claude Code plugin: type <code>/plugin</code>, open Installed and choose Uninstall. Installed from files: delete the <code>hire-an-engineer</code> folder. In claude.ai: turn it off in your skills list. Notes it made inside your projects (like <code>PROJECT_STATE.md</code>) stay until you delete them. See <a href="docs/INSTALL.md#uninstall-or-turn-it-off">Uninstall</a>.
 </details>
 
 <details>

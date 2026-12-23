@@ -17,14 +17,14 @@ Using your own fork? Put your fork's link in the message instead.
 0. **Claude Code with a terminal: install the plugin, not files.** Run `claude plugin marketplace add bilawalbaig8/hire-an-engineer`, then `claude plugin install hire-an-engineer@hire-an-engineer`. That installs the skill, its role sub-agents and the agent crew view together. If an older copy sits in `~/.claude/skills/hire-an-engineer/`, tell the person and offer to remove it so the skill isn't loaded twice. Then go to step 4 (the plugin loads in a new session). No terminal, or another tool: use steps 1–4.
 1. **Get the skill folder.** Download `https://github.com/bilawalbaig8/hire-an-engineer/releases/latest/download/hire-an-engineer.zip` and unzip it; it holds one folder, `hire-an-engineer/`, with `SKILL.md` inside. If the repository is a fork with no releases, copy the `skills/hire-an-engineer/` folder from the repository instead. Never use GitHub's "Source code" zip, and run no script from the repository.
 2. **Put it where your tool reads skills:**
-   - Claude Code: `~/.claude/skills/hire-an-engineer/` (Windows: `%USERPROFILE%\.claude\skills\hire-an-engineer\`), for every project. Tell the person to run `/plugin install hire-an-engineer --marketplace bilawalbaig8/hire-an-engineer` themselves instead, which also gives them the role sub-agents and the live agent crew view.
+   - Claude Code: `~/.claude/skills/hire-an-engineer/` (Windows: `%USERPROFILE%\.claude\skills\hire-an-engineer\`), for every project. First offer the better route: the person types `/plugin install hire-an-engineer --marketplace bilawalbaig8/hire-an-engineer` themselves, which also gives them the role sub-agents and the live agent crew view. Copy the files only if they can't or don't want to; never both.
    - Any other tool: `<project>/hire-an-engineer/`, then add this line to the project's `AGENTS.md` (or the tool's rules file): `Follow the skill at hire-an-engineer/SKILL.md and read its references when its router says so.` If the tool has its own skills folder, use that instead.
 3. **Check:** `<skills folder>/hire-an-engineer/SKILL.md` exists, with no nested `hire-an-engineer/hire-an-engineer/`.
 4. **Tell the person** in one or two plain sentences where it was installed and that a new chat or session picks it up. Then ask what they want to build.
 
 ## Install it yourself
 
-**Roman Urdu mein khulasa:** Hire an Engineer ek skill hai jo aapke AI tool ko senior software engineer bana deti hai. Aap apna idea aasan zabaan mein batate hain; planning, building, testing aur documents woh sambhalti hai. Install: [Releases](https://github.com/bilawalbaig8/hire-an-engineer/releases/latest) page se `hire-an-engineer.zip` download karein. **claude.ai** mein zip ko unzip KIYE BAGHAIR Settings se upload karein. **Claude Code** mein unzip karke `hire-an-engineer` folder ko `.claude/skills` ke andar rakhein. Pehla message: *"Mujhe apni bakery ke orders ke liye ek simple app chahiye."* Check karne ke liye Claude se poochein: *"what skills do you have?"*
+**Roman Urdu mein khulasa:** Hire an Engineer ek skill hai jo aapke AI tool ko senior software engineer bana deti hai. Aap apna idea aasan zabaan mein batate hain; planning, building, testing aur documents woh sambhalti hai. Install: [Releases](https://github.com/bilawalbaig8/hire-an-engineer/releases/latest) page se `hire-an-engineer.zip` download karein. **claude.ai** mein zip ko unzip KIYE BAGHAIR **Plugins** (ya **Customize → Skills**) se upload karein. **Claude Code** mein unzip karke `hire-an-engineer` folder ko `.claude/skills` ke andar rakhein. Pehla message: *"Mujhe apni bakery ke orders ke liye ek simple app chahiye."* Check karne ke liye Claude se poochein: *"what skills do you have?"*
 
 ## 1. Download the right file
 
@@ -37,20 +37,20 @@ Open the [latest release](https://github.com/bilawalbaig8/hire-an-engineer/relea
 | Your tool | Go to |
 |---|---|
 | claude.ai (website or app) | [claude.ai](#claudeai) |
-| Claude Code | [Claude Code, no terminal](#claude-code-without-a-terminal) or [with a terminal](#claude-code-with-a-terminal) |
-| Cursor, Codex, Antigravity, Gemini CLI, others | [Other tools](#cursor-codex-antigravity-gemini-cli-and-other-tools) |
+| Claude Code | [One line (best)](#claude-code-in-one-line-plugin), or from files: [no terminal](#claude-code-without-a-terminal) or [with a terminal](#claude-code-with-a-terminal) |
+| Cursor, Codex, Antigravity, others | [Other tools](#cursor-codex-antigravity-and-other-tools) |
 
 **What is tested:** Claude Code and claude.ai. Other tools are best effort: the skill is plain files, so it usually works, but I have not verified every tool.
 
 ### claude.ai
 1. Use the `.zip` or `.skill` file from step 1 **as it is. Do not unzip it.**
-2. In claude.ai, open **Settings** and look for **Capabilities** (or **Skills**), then upload the file there. Menu names can change; if you cannot find it, check claude.ai's help for "Skills". Some versions also let you open a `.skill` file in a chat and click **Save skill**.
-3. Make sure **code execution / file creation** is turned on in the same settings. The skill needs it.
+2. Open **Settings → Capabilities** and make sure **Code execution and file creation** (also called **Create and edit files**) is on. The skill needs it.
+3. Click **Plugins** in the sidebar, then **Add → Upload plugin**, and choose the file. If your sidebar shows **Customize** instead: **Customize → Skills → + → Create skill → Upload a skill**. Menu names can change; if you cannot find it, see claude.ai's help page [Use Skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude). On a Team or Enterprise plan, an owner may have to allow uploads.
 4. Check it worked: start a new chat and ask *"what skills do you have?"*. `hire-an-engineer` should be listed and switched on.
 
 ### Claude Code in one line (plugin)
 
-In Claude Code, type this at the prompt, answer `y` to add the marketplace, then pick a scope:
+In Claude Code (2.1.275 or later), type this at the prompt. Newer versions install at once; older ones ask you to confirm the marketplace and pick a scope (choose "for you"):
 
 ```text
 /plugin install hire-an-engineer --marketplace bilawalbaig8/hire-an-engineer
@@ -64,7 +64,7 @@ This one line gives you the whole team:
 
 Installed the skill from files before? Delete that folder (`.claude\skills\hire-an-engineer`) and use this line instead, so you get the sub-agents and the crew too.
 
-Update later from the `/plugin` menu. Prefer files? Use one of the two routes below instead (not both).
+To update or remove it later, see [Updating](#updating) and [Uninstall](#uninstall-or-turn-it-off). Prefer files? Use one of the two routes below instead (not both).
 
 ### Claude Code without a terminal
 The goal: the file `SKILL.md` must end up at `.claude\skills\hire-an-engineer\SKILL.md` inside your user folder.
@@ -111,7 +111,7 @@ Copy-Item -Recurse hire-an-engineer "$env:USERPROFILE\.claude\skills\"
 ```
 If you downloaded the `.skill` file, rename it to `.zip` first. If you cloned the repo instead of downloading a release, the folder is `skills/hire-an-engineer` inside the clone. Then do the "check it worked" step above.
 
-### Cursor, Codex, Antigravity, Gemini CLI and other tools
+### Cursor, Codex, Antigravity and other tools
 Tool folders and settings change often, so this guide does not guess them. The route that works in any tool that can read your project files:
 
 1. Unzip `hire-an-engineer.zip` and put the `hire-an-engineer` folder **inside your project**, so you have `<your project>/hire-an-engineer/SKILL.md`.
@@ -129,8 +129,10 @@ Ask: *"what skills do you have?"* (Claude) or *"which skill are you following?"*
 - Roman Urdu: *"Mujhe apni bakery ke orders ke liye ek simple app chahiye."*
 
 ## Updating
-Download the newer release, delete the old `hire-an-engineer` folder, then copy the new one in (copying over it would leave removed files behind).
-- **claude.ai:** delete the old skill in the Skills settings, then upload the new file.
+**Claude Code plugin:** it does not update by itself. Type `/plugin`, open **Installed**, pick `hire-an-engineer` and choose **Update now** (terminal: `claude plugin update hire-an-engineer@hire-an-engineer`), then start a new session.
+
+**Installed from files:** download the newer release, delete the old `hire-an-engineer` folder, then copy the new one in (copying over it would leave removed files behind).
+- **claude.ai:** delete the old skill in your skills list, then upload the new file.
 - **Without a terminal:** delete `.claude\skills\hire-an-engineer` in File Explorer / Finder, then copy the new folder in as above.
 - macOS / Linux: `rm -rf ~/.claude/skills/hire-an-engineer && cp -r hire-an-engineer ~/.claude/skills/`
 - Windows PowerShell: `Remove-Item -Recurse -Force "$env:USERPROFILE\.claude\skills\hire-an-engineer"; Copy-Item -Recurse hire-an-engineer "$env:USERPROFILE\.claude\skills\"`
@@ -138,11 +140,12 @@ Download the newer release, delete the old `hire-an-engineer` folder, then copy 
 Your projects keep their own `AGENTS.md` and `PROJECT_STATE.md`, so nothing is lost.
 
 ## Uninstall or turn it off
-- **Claude Code:** delete the folder `.claude\skills\hire-an-engineer` (user folder, or the project's `.claude/skills/` if you installed it per project).
+- **Claude Code plugin:** type `/plugin`, open **Installed**, pick `hire-an-engineer` and choose **Uninstall**. The crew view stays until you uninstall `agent-crew` the same way. In a terminal: `claude plugin uninstall hire-an-engineer@hire-an-engineer`, then `claude plugin prune`.
+- **Claude Code, from files:** delete the folder `.claude\skills\hire-an-engineer` (user folder, or the project's `.claude/skills/` if you installed it per project).
 - **Other tools:** delete the `hire-an-engineer` folder from your project and remove the line you added to `AGENTS.md` / the rules file.
-- **claude.ai:** open the Skills settings and switch it off, or delete it there.
+- **claude.ai:** open your [skills list](https://claude.ai/customize/skills/yours) and switch it off, or delete it there.
 
 **Removing the skill does not delete your projects' files.** While working, the skill may create these in your project, and they stay until you delete them yourself: `AGENTS.md`, `PROJECT_STATE.md`, `TASKS.md`, `REPORT.md`, `QUESTIONS.md`, a `docs/` folder, and Git commits and branches. They are plain files you can keep, edit or delete.
 
 ## Which version do I have?
-The version is in the release name on the [Releases](https://github.com/bilawalbaig8/hire-an-engineer/releases) page (for example `hire-an-engineer-v0.5.0`) and on the **last line of `SKILL.md`** inside the folder. The file you download is always named `hire-an-engineer.zip`, so the name of the file does not tell you the version. The [CHANGELOG](https://github.com/bilawalbaig8/hire-an-engineer/blob/main/CHANGELOG.md) lists what changed in each one.
+The version is in the release name on the [Releases](https://github.com/bilawalbaig8/hire-an-engineer/releases) page (for example `hire-an-engineer-v0.5.0`) and on the **last line of `SKILL.md`** inside the folder. For the Claude Code plugin, `/plugin` → **Installed** shows it. The file you download is always named `hire-an-engineer.zip`, so the name of the file does not tell you the version. The [CHANGELOG](https://github.com/bilawalbaig8/hire-an-engineer/blob/main/CHANGELOG.md) lists what changed in each one.

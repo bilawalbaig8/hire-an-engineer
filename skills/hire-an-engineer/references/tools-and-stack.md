@@ -47,6 +47,7 @@ Decide per category: needed or not, which tool. List only what's needed.
 - With available tools/connectors/terminal: do it yourself — repos, folders, sheets, boards, projects, config files.
 - **On the person's own computer** — installing runtimes, global packages, background services or scheduled tasks — needs a one-line OK naming what and from where (the official source). Packages inside the project folder, in a virtual environment or `node_modules`, are part of the build.
 - Approvals follow SKILL.md rule 2. Never type their passwords, payment or ID details — they do those steps, then you continue.
+- **Own web address (domain):** the person buys it in their own name with auto-renew and 2-step verification on; an expired or lost domain takes the site and its email down. Pointing it at the hosting is a DNS change (rule 2).
 - Otherwise give exact steps (click-by-click only for tools they don't know), say what they should see, and verify each tool works before the next.
 
 ## 5. Tools register

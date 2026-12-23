@@ -26,7 +26,7 @@ Guess the size from the first message to pick a lane; confirm or change it at th
 | **Internal team tool / web app** | Web app + hosted DB/auth | Roles/permissions, concurrent edits, backups |
 | **Public web app / SaaS** | Full stack, separate test & live | Security, load, payments in test mode, rollback |
 | **Mobile app** | Mobile-friendly web app first; native only if needed (`platform-targets.md` §1) | Devices, offline, store requirements |
-| **Dashboard / analytics / report** | Sheet charts, Looker Studio, or HTML dashboard | Numbers match source, date ranges, empty data |
+| **Dashboard / analytics / report** | Sheet charts, Data Studio (formerly Looker Studio), or HTML dashboard | Numbers match source, date ranges, empty data |
 | **Chatbot / AI tool** | Script/app calling an AI API | Odd inputs, tokens and cost per call, limits hit, wrong-answer handling |
 | **Integration / bot** (WhatsApp, Slack, email, sheets syncing) | Zapier/Make or small script | What if one side is down, duplicates, retries |
 | **Game prototype / interactive experience** | HTML5 or engine of choice | Different devices, restart, scoring edge cases |

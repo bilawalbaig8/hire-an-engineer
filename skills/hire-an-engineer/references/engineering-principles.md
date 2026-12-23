@@ -89,18 +89,19 @@ Apply **security by design** and **privacy by design** from Phase 4, scaled to s
 
 **The security pass** (named in SKILL.md tripwires) = the checklist below + the AI-risk bullets (+ threat modelling at Medium/Large). It applies at **any size** when a tripwire fires: other people's personal data, money, login, a public URL or a deploy. Below that, Tiny and Small offline work needs only the basics (no secrets in code, `.env` ignored).
 
-**OWASP Top 10 checklist** (every size when a tripwire fires; otherwise Small+ when anything is online):
-- Access control enforced on the server/database, not only the UI (test: user A cannot read user B's data). With Supabase or Firebase, the public (anon) key ships to every visitor's browser, so every table needs row-level security with an explicit policy (Firebase: rules never left in test mode) before any public URL. Test with the public key from a logged-out browser: reading or writing another user's rows must fail (`database.md` §7).
+**OWASP Top 10 (2025) checklist** (every size when a tripwire fires; otherwise Small+ when anything is online):
+- Access control enforced on the server/database, not only the UI (test: user A cannot read user B's data). With Supabase or Firebase, the public key (Supabase: publishable, formerly anon) ships to every visitor's browser, so every table needs row-level security with an explicit policy (Firebase: rules never left in test mode) before any public URL. Test with the public key from a logged-out browser: reading or writing another user's rows must fail (`database.md` §7).
 - No secrets in code; HTTPS everywhere; passwords never stored by you — use a proven auth provider. No secrets in browser-exposed env vars (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_` and similar); check the built bundle for key patterns before release.
 - Injection safe: parameterised queries, no raw input in queries/commands
 - XSS safe: never render raw HTML from users or from AI output (`dangerouslySetInnerHTML`, `v-html`, `innerHTML`); escape by default, sanitise with a proven library where HTML is truly needed
 - Insecure design: threats considered in Phase 4 (below)
 - Secure config: no debug mode or default credentials in live; minimal open endpoints
-- Vulnerable components: Dependabot/updates on
+- Supply chain: Dependabot/updates on, lockfile committed, new packages checked (below)
 - Authentication: proven provider, rate-limited logins, session expiry
 - Data integrity: validate uploads, verify webhooks
 - Logging & monitoring: security-relevant events logged (without sensitive content)
 - SSRF and external requests: only call known, allowed services
+- Errors fail closed: a crash, timeout or missing value never grants access, skips a payment check or shows internals to the user
 
 **Threat modelling (STRIDE lite)** — Medium/Large, in Phase 4: for each data flow ask: can someone pretend to be someone else, tamper with data, deny an action, see data they shouldn't, take the service down, or gain more access? Write the top risks and safeguards in the design doc.
 

@@ -73,8 +73,8 @@ Keep it updated with every schema change.
 ## 7. Access and security
 
 - Principle of least access: each user role sees/changes only what it needs; enforce in the database (e.g. Supabase row-level security policies), not only in the UI.
-- **The public (anon) key of Supabase or Firebase ships to every visitor's browser** — anyone can copy it and call the database directly. So every table needs row-level security **on, with an explicit policy** (Firebase: rules never left in test mode) before any public URL exists. Test with the public key from a logged-out browser: reading or writing another user's rows must fail.
-- Never expose admin/service keys to the browser. Never put a secret in a browser-exposed env var (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_` and similar — they are copied into the built bundle). Before release, search the built bundle for key patterns.
+- **The public key of Supabase (publishable, formerly anon) or Firebase ships to every visitor's browser** — anyone can copy it and call the database directly. So every table needs row-level security **on, with an explicit policy** (Firebase: rules never left in test mode) before any public URL exists. Test with the public key from a logged-out browser: reading or writing another user's rows must fail.
+- Never expose admin keys (Supabase: secret, formerly service_role; it skips row-level security) to the browser. New Supabase projects use the publishable and secret keys; the old anon and service_role keys are being retired, so plan the switch in existing projects (check the current date in their docs). Never put a secret in a browser-exposed env var (`NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_` and similar — they are copied into the built bundle). Before release, search the built bundle for key patterns.
 - Personal data: collect the minimum, protect it, decide retention ("orders 2 saal tak rakhein, phir delete?"), support delete/export requests.
 - Log important changes (who changed what, when) if the person needs history.
 - Security checks go into the Test Plan (try reading another user's data — must fail).
